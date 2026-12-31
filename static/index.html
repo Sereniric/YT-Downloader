@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YT Downloader</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="/" aria-label="YT Downloader home">YT<span>/</span>Downloader</a>
+      <p class="masthead-note">Personal media utility<br>Authorized downloads only</p>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="section-index">01 / SOURCE</p>
+      <div class="intro-copy">
+        <h1 id="page-title">A considered way to save video.</h1>
+        <p>Inspect available media, choose a format, and stream authorized YouTube downloads directly to your device.</p>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Download workflow">
+      <div class="source-panel">
+        <label for="url">YouTube URL</label>
+        <div class="url-row">
+          <input id="url" type="url" placeholder="https://youtube.com/watch?v=..." autocomplete="url" spellcheck="false">
+          <button id="inspect" type="button">Inspect media</button>
+        </div>
+        <p id="notice" class="notice" role="status" aria-live="polite"></p>
+      </div>
+
+      <section id="preview" class="preview" hidden aria-labelledby="title">
+        <figure class="media-frame">
+          <img id="thumbnail" alt="Video thumbnail">
+          <figcaption>Media preview</figcaption>
+        </figure>
+        <div class="format-panel">
+          <p class="section-index">02 / FORMAT</p>
+          <h2 id="title"></h2>
+          <p id="duration" class="duration"></p>
+          <div class="field">
+            <label for="format">Quality &amp; format</label>
+            <select id="format"></select>
+          </div>
+          <button id="download" type="button">Download file</button>
+        </div>
+      </section>
+
+      <section id="progressPanel" class="progress-panel" hidden aria-labelledby="progressStatus">
+        <div class="progress-heading">
+          <div>
+            <p class="section-index">03 / TRANSFER</p>
+            <h2 id="progressStatus">Preparing</h2>
+          </div>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <p id="progressDetails"></p>
+      </section>
+    </section>
+
+    <footer>
+      <span>Local processing</span>
+      <span>Files stream to your browser</span>
+      <span>Temporary files are removed</span>
+    </footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
